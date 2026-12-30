@@ -1,0 +1,26 @@
+# Generated benchmark workspaces, temporary GDS files, and local outputs
+work/
+results/
+out/
+*.gds
+*.gdsii
+*.gds2
+*.llcache
+*.llrc
+*.tmp
+
+# Rust build artifacts
+target/
+**/target/
+Cargo.lock
+
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# OS files
+.DS_Store
+Thumbs.db

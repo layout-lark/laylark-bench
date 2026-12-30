@@ -1,0 +1,5 @@
+# Optional open-source comparison libraries (Python 3.11+)
+# Laylark itself runs as a standalone native CLI without any Python dependencies.
+klayout>=0.30.0
+gdstk>=1.0.0
+gdsfactory>=9.0.0

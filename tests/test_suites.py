@@ -20,6 +20,7 @@ from suites.gen_1gib import workloads as gen_workloads
 from suites.micro import run as micro_run
 from suites.micro import workloads as micro_workloads
 from suites.view_gds import make_synth_gds
+from suites.view_gds import run as view_run
 
 
 def _maybe_laylark_bin() -> Path | None:
@@ -116,6 +117,14 @@ class CliGuardsTests(unittest.TestCase):
     def test_micro_rejects_unknown_tool(self):
         with self.assertRaises(SystemExit) as ctx:
             micro_run.main(["--tools", "unknown_tool"])
+        self.assertNotEqual(ctx.exception.code, 0)
+
+    def test_view_gds_precision_choices(self):
+        for p in ("0", "1", "2", "16", "64", "254"):
+            with self.assertRaises(FileNotFoundError):
+                view_run.main(["--harness", "missing_harness", "--gds", "missing.gds", "--precision", p])
+        with self.assertRaises(SystemExit) as ctx:
+            view_run.main(["--harness", "missing_harness", "--gds", "missing.gds", "--precision", "99"])
         self.assertNotEqual(ctx.exception.code, 0)
 
 

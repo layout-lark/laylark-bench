@@ -12,7 +12,7 @@ All workloads in this repository use abstract layer numbers and self-contained s
 | --- | --- | --- |
 | [`suites/gen_1gib/`](suites/gen_1gib/) | **>1 GiB GDSII generation** across three distinct structural stress regimes: **G1** flat keepout fill (`1.005 GiB`, `16.87M` rectangles), **G2** external macro assembly (`1.083 GiB`, `9 × 123 MiB` synthetic macros, passthrough + 64 KiB streaming re-encode + `--no-spill` guard), and **G3** 100%-unique zero-reuse parametric PCell hierarchy (`1.308 GiB`, `149,651` unique cells, `21.75M` shapes). Includes byte-for-byte determinism (`C2`) MD5 checks across memory budgets. | `laylark`, `klayout.db` (default & `start_changes()`), `gdstk`, `gdsfactory` |
 | [`suites/micro/`](suites/micro/) | **Core evaluation microbenchmarks**: exact fractional coordinates (`M1`), 10K explicit `SREF` (`M2a`), 30K flat rectangles (`M2b`), 1M `AREF` (`M2c`), grid boolean subtraction (`M3`), 1M-shape bounded-memory spill & `@cell` memoization (`M4`), and multi-process parallel throughput (`M5`). | `laylark`, `klayout.db`, `gdstk`, `gdsfactory` |
-| [`suites/view_gds/`](suites/view_gds/) & [`harness/laylark-bench-harness/`](harness/laylark-bench-harness/) | **Large GDSII open, V2 RGBA rendering & determinism suite**: cold/warm `.llcache` open, 1080p full-view & 8-viewport pan/zoom latency (`p50`/`p95`), exact pixel-parity verification across `1/4/8/16` threads and `Cached` vs. `Direct` engines, and multi-run race checks. Includes a synthetic multi-scale GDS generator (`make_synth_gds.py`) and accepts any user-supplied `--gds FILE`. | `laylark-bench-harness` (Rust, builds against `layout-lark/laylark`) |
+| [`suites/view_gds/`](suites/view_gds/) & [`harness/laylark-bench-harness/`](harness/laylark-bench-harness/) | **Large GDSII open, V2 RGBA rendering & determinism suite**: cold/warm `.llcache` open, 1080p full-view & 8-viewport pan/zoom latency (`p50`/`p95`) across explicit precision tiers (`--precision 1` Fine `<=1 px` fill and `--precision 254` HD UI default `<=8 px` fill), exact pixel-parity verification across `1/4/8/16` threads and `Cached` vs. `Direct` engines, and multi-run race checks. Includes a synthetic multi-scale GDS generator (`make_synth_gds.py`) and accepts any user-supplied `--gds FILE`. | `laylark-bench-harness` (Rust, builds against `layout-lark/laylark`) |
 
 ---
 
@@ -74,8 +74,9 @@ python3 -B suites/gen_1gib/run.py --suite all --scale full --tools laylark,klayo
 cargo build --manifest-path harness/laylark-bench-harness/Cargo.toml --release
 
 # Generate a 100% synthetic GDS and run open + 8-viewport render + pixel-parity checks
+# (--precision 1 = Viewer Fine <=1px fill; --precision 254 = Viewer HD default <=8px fill)
 python3 -B suites/view_gds/make_synth_gds.py --scale small --out work/synth_small.gds
-python3 -B suites/view_gds/run.py --harness harness/laylark-bench-harness/target/release/laylark-bench-harness --gds work/synth_small.gds --threads 1,4,8 --parity
+python3 -B suites/view_gds/run.py --harness harness/laylark-bench-harness/target/release/laylark-bench-harness --gds work/synth_small.gds --precision 1 --threads 1,4,8 --parity
 ```
 
 ### 5. Self-test & repository hygiene audit

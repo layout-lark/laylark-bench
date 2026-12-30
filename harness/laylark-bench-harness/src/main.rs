@@ -26,9 +26,9 @@ use laylark_view::budget::Usage;
 
 fn usage_and_exit() -> ! {
     eprintln!("Usage:");
-    eprintln!("  laylark-bench-harness v2-render <gds> [--workers N] [--width W] [--height H] [--bbox x0,y0,x1,y1] [--engine auto|direct|cached] [--precision 0|1|2|16|64] [--memory-mb M] [--page-cache-mb M] [--cache-dir DIR] [--wait-cache-after-open] [--read-policy compat|strict] [--warm-style] [--multi-viewport] [--hash-canvas]");
-    eprintln!("  laylark-bench-harness pixel-parity <gds> [--check-threads 1,4,8,16] [--views full,50,10,2] [--width W] [--height H] [--precision 1|2] [--memory-mb M]");
-    eprintln!("  laylark-bench-harness race-check <gds> [--iters 15] [--workers 8] [--precision 2] [--memory-mb M]");
+    eprintln!("  laylark-bench-harness v2-render <gds> [--workers N] [--width W] [--height H] [--bbox x0,y0,x1,y1] [--engine auto|direct|cached] [--precision 0|1|2|16|64|254] [--memory-mb M] [--page-cache-mb M] [--cache-dir DIR] [--wait-cache-after-open] [--read-policy compat|strict] [--warm-style] [--multi-viewport] [--hash-canvas]");
+    eprintln!("  laylark-bench-harness pixel-parity <gds> [--check-threads 1,4,8,16] [--views full,50,10,2] [--width W] [--height H] [--precision 1|2|254] [--memory-mb M]");
+    eprintln!("  laylark-bench-harness race-check <gds> [--iters 15] [--workers 8] [--precision 1|2|254] [--memory-mb M]");
     std::process::exit(2);
 }
 

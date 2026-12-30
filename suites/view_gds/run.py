@@ -44,7 +44,13 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--threads", default="1,4,8", help="Comma-separated worker counts (default: 1,4,8)")
     ap.add_argument("--width", type=int, default=1920)
     ap.add_argument("--height", type=int, default=1080)
-    ap.add_argument("--precision", type=int, default=2, choices=(0, 1, 2, 16, 64))
+    ap.add_argument(
+        "--precision",
+        type=int,
+        default=1,
+        choices=(0, 1, 2, 16, 64, 254),
+        help="Rendering precision: 1=Fine (<=1px fill, default), 254=HD (UI default <=8px fill), 0=Exact (no fold), 16=Light, 64=Minimal",
+    )
     ap.add_argument("--memory-mb", type=int, default=4096)
     ap.add_argument("--direct-threads", default="4,8", help="Comma-separated Direct(p=1) thread counts (empty to skip)")
     ap.add_argument("--llcache", action="store_true", help="Also benchmark cold-write and warm-hit .llcache v5")
@@ -69,6 +75,7 @@ def main(argv: list[str] | None = None) -> int:
     report: dict = {
         "suite": "laylark_bench_view_gds",
         "label": args.label,
+        "precision_px": args.precision,
         "size_bytes": size_bytes,
         "size_mib": round(size_bytes / (1024 * 1024), 2),
         "page_cache_warm_ms": warm_ms,
